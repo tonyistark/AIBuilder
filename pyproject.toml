@@ -1,0 +1,200 @@
+[project]
+name = "ai-agent-builder"
+version = "1.0.0"
+description = "Corporate AI Agent Builder - Visual workflow builder for AI agents"
+requires-python = ">=3.10,<3.14"
+license = "MIT"
+keywords = ["ai", "agent", "workflow", "corporate", "gui"]
+readme = "README.md"
+maintainers = [
+    { name = "Your Organization", email = "ai-support@company.com" },
+]
+
+# Core dependencies - No external LLM providers
+dependencies = [
+    "langflow-base~=0.6.0",
+
+    # Core Framework (LangChain core only, no provider integrations)
+    "langchain-core~=0.3.45",
+    "langchain~=0.3.23",
+
+    # Web Framework
+    "fastapi>=0.115.2,<1.0.0",
+    "httpx[http2]>=0.27,<1.0.0",
+    "uvicorn>=0.30.0,<1.0.0",
+    "gunicorn>=22.0.0,<23.0.0",
+
+    # Database & Storage (Local only)
+    "sqlalchemy[aiosqlite]>=2.0.38,<3.0.0",
+    "sqlmodel==0.0.22",
+    "alembic>=1.13.0,<2.0.0",
+    "duckdb>=1.0.0,<2.0.0",
+    "aiosqlite==0.21.0",
+
+    # Data Processing
+    "pandas==2.2.3",
+    "numpy>=1.24.0,<2.0.0",
+    "pyarrow==19.0.0",
+    "beautifulsoup4==4.12.3",
+    "python-docx>=1.1.0,<2.0.0",
+    "pypdf~=5.1.0",
+    "Markdown==3.7",
+    "defusedxml>=0.7.1,<1.0.0",
+
+    # Local Vector Stores (No cloud dependencies)
+    "faiss-cpu==1.9.0.post1",
+    "chromadb>=1.0.0,<2.0.0",
+
+    # Local Models Support
+    "llama-cpp-python~=0.2.0",
+    "sentence-transformers>=2.3.1",
+
+    # Security & Auth
+    "passlib>=1.7.4,<2.0.0",
+    "bcrypt==4.0.1",
+    "python-jose>=3.3.0,<4.0.0",
+    "cryptography>=43.0.1,<44.0.0",
+
+    # Utilities
+    "pydantic~=2.10.1",
+    "pydantic-settings>=2.2.0,<3.0.0",
+    "typer>=0.13.0,<1.0.0",
+    "cachetools>=5.5.0,<6.0.0",
+    "platformdirs>=4.2.0,<5.0.0",
+    "python-multipart>=0.0.12,<1.0.0",
+    "orjson==3.10.15",
+    "pillow>=11.1.0,<12.0.0",
+    "docstring-parser>=0.16,<1.0.0",
+    "multiprocess>=0.70.14,<1.0.0",
+    "jq>=1.7.0,<2.0.0; sys_platform != 'win32'",
+    "nest-asyncio>=1.6.0,<2.0.0",
+    "emoji>=2.12.0,<3.0.0",
+    "asyncer>=0.0.5,<1.0.0",
+    "pyperclip>=1.8.2,<2.0.0",
+    "chardet>=5.2.0,<6.0.0",
+    "aiofiles>=24.1.0,<25.0.0",
+    "setuptools>=78.1.0,<79.0.0",
+    "nanoid>=2.0.0,<3.0.0",
+    "filelock>=3.15.4,<4.0.0",
+    "networkx==3.4.2",
+    "json_repair==0.30.3",
+    "validators>=0.34.0,<1.0.0",
+    "nltk==3.9.1",
+    "lark==1.2.2",
+    "MarkupSafe==3.0.2",
+    "numexpr==2.10.2",
+
+    # Logging & Monitoring (Local only)
+    "loguru>=0.7.1,<1.0.0",
+    "structlog>=25.4.0,<26.0.0",
+    "rich>=13.7.0,<14.0.0",
+
+    # OpenTelemetry (Local metrics)
+    "opentelemetry-api>=1.25.0,<2.0.0",
+    "opentelemetry-sdk>=1.25.0,<2.0.0",
+    "opentelemetry-exporter-prometheus>=0.46b0,<1.0.0",
+    "prometheus-client>=0.20.0,<1.0.0",
+
+    # Windows specific
+    'pywin32==307; sys_platform == "win32"',
+
+    # MCP Protocol Support
+    "mcp>=1.10.1,<2.0.0",
+
+    # Package management
+    "uv==0.7.20",
+]
+
+[dependency-groups]
+dev = [
+    "pytest-instafail>=0.5.0",
+    "mypy>=1.11.0",
+    "ruff>=0.12.7",
+    "httpx>=0.28.1",
+    "pytest>=8.2.0",
+    "types-requests>=2.32.0",
+    "requests>=2.32.0",
+    "pytest-cov>=5.0.0",
+    "pandas-stubs>=2.1.4.231227",
+    "pytest-mock>=3.14.0",
+    "pytest-xdist>=3.6.0",
+    "pytest-sugar>=1.0.0",
+    "respx>=0.21.1",
+    "pytest-asyncio>=0.23.0",
+    "pre-commit>=3.7.0",
+    "vulture>=2.11",
+    "dictdiffer>=0.9.0",
+    "packaging>=24.1,<25.0",
+    "asgi-lifespan>=2.1.0",
+]
+
+electron = [
+    # Dependencies for Electron packaging
+    "pyinstaller>=6.0.0",
+]
+
+[tool.uv.sources]
+langflow-base = { workspace = true }
+langflow = { workspace = true }
+lfx = { workspace = true }
+
+[tool.uv.workspace]
+members = [
+    "src/backend/base",
+    ".",
+    "src/lfx",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/backend/langflow"]
+
+[project.urls]
+Repository = "https://github.com/your-org/ai-agent-builder"
+Documentation = "https://docs.your-company.com/ai-agent-builder"
+
+[project.optional-dependencies]
+local = [
+    "llama-cpp-python~=0.2.0",
+    "sentence-transformers>=2.3.1",
+    "ctransformers>=0.2.10"
+]
+
+postgresql = [
+    "sqlalchemy[postgresql_psycopg2binary]>=2.0.38,<3.0.0",
+    "sqlalchemy[postgresql_psycopg]>=2.0.38,<3.0.0",
+]
+
+[project.scripts]
+ai-agent-builder = "langflow.langflow_launcher:main"
+
+[tool.pytest.ini_options]
+timeout = 150
+timeout_method = "signal"
+minversion = "6.0"
+testpaths = ["src/backend/tests", "src/lfx/tests"]
+console_output_style = "progress"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::ResourceWarning"]
+log_cli = true
+markers = [
+    "async_test",
+    "unit: Unit tests",
+    "integration: Integration tests",
+]
+asyncio_mode = "auto"
+
+[tool.ruff]
+exclude = ["src/backend/base/langflow/alembic/*", "src/frontend/tests/assets/*"]
+line-length = 120
+
+[tool.ruff.lint]
+pydocstyle.convention = "google"
+select = ["ALL"]
+ignore = [
+    "C90", "CPY", "COM812", "ERA", "FIX002", "ISC001",
+    "PERF203", "PLR09", "RUF012", "TD002", "TD003",
+    "TRY301", "PLC0415", "D10", "PLW1641", "ANN"
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,54 @@
+{
+  "app_name": "AI Agent Builder",
+  "corporate_settings": {
+    "llm_endpoints": [
+      {
+        "name": "Primary Corporate LLM",
+        "url": "https://llm.internal.company.com/v1/chat/completions",
+        "api_key_env_var": "CORPORATE_LLM_API_KEY",
+        "models": ["gpt-4-corporate", "gpt-3.5-corporate"],
+        "default_model": "gpt-4-corporate"
+      },
+      {
+        "name": "Secondary Corporate LLM",
+        "url": "https://llm-backup.internal.company.com/v1/chat/completions",
+        "api_key_env_var": "CORPORATE_LLM_BACKUP_KEY",
+        "models": ["default"],
+        "default_model": "default"
+      }
+    ],
+    "local_models": {
+      "enabled": true,
+      "models_directory": "/opt/ai-agent-builder/models",
+      "supported_formats": ["gguf", "safetensors"]
+    },
+    "blocked_providers": [
+      "openai",
+      "anthropic",
+      "google",
+      "cohere",
+      "huggingface",
+      "groq",
+      "mistral",
+      "aws",
+      "azure"
+    ],
+    "proxy_settings": {
+      "http_proxy": "http://proxy.company.com:8080",
+      "https_proxy": "https://proxy.company.com:8443",
+      "no_proxy": "localhost,127.0.0.1,.internal.company.com"
+    }
+  },
+  "security": {
+    "require_authentication": true,
+    "session_timeout_minutes": 60,
+    "enable_audit_logging": true,
+    "audit_log_path": "/var/log/ai-agent-builder/audit.log"
+  },
+  "features": {
+    "disable_external_integrations": true,
+    "enable_local_storage_only": true,
+    "allowed_file_types": ["pdf", "docx", "txt", "csv", "json"],
+    "max_file_size_mb": 50
+  }
+}
